@@ -362,3 +362,5 @@ Select **Snowflake Warehouse** in the sidebar to query live `MARTS`, `ANALYTICS`
 - **Schema Evolution:** Raw JSON quality inspections land in a Snowflake `VARIANT` column; CSV ingestion uses `ERROR_ON_COLUMN_COUNT_MISMATCH = FALSE`.
 - **Late-Arriving Dimensions:** Unknown surrogate keys (`-1`) preserve every valid fact row until dimension backfills arrive.
 - **Security & Guardrails:** Keyless IAM role assumption for S3-to-Snowflake; Text-to-SQL uses a `SELECT`/`WITH`-only regex validator paired with the least-privilege `ABC_MOTORS_READONLY` Snowflake role.
+#   H c l t e c h _ h a c k a t h o n _ w e b C o d e r s  
+ 
