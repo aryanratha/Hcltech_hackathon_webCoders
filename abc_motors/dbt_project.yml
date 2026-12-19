@@ -1,0 +1,47 @@
+name: 'abc_motors'
+version: '1.0.0'
+config-version: 2
+
+profile: 'abc_motors'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # Supported values: DAY1 | DAY2 | DAY3 | ALL
+  active_batch: "ALL"
+  # Supported values: physical | soft
+  cdc_delete_mode: "physical"
+  # Standardized reporting currency for FX conversion
+  reporting_currency: "INR"
+
+models:
+  abc_motors:
+    staging:
+      +materialized: view
+      +schema: STAGING
+    quarantine:
+      +materialized: table
+      +schema: QUARANTINE
+    marts:
+      +materialized: table
+      +schema: MARTS
+    kpis:
+      +materialized: view
+      +schema: ANALYTICS
+
+seeds:
+  abc_motors:
+    +schema: STAGING
+
+snapshots:
+  abc_motors:
+    +target_schema: SNAPSHOTS

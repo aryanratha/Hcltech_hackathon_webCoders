@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'ABC_MOTORS_DB') }}"
+    schema: RAW
+    description: "Bronze layer raw batch CSV, JSON, and CDC tables landed from S3."
+    tables:
+      - name: calendar
+      - name: model_catalog
+      - name: plant_master
+      - name: dealer_master
+      - name: vehicle_master
+      - name: production_orders_cdc
+      - name: dealer_sales
+      - name: quality_inspections
+      - name: production_incremental_cdc
+      - name: sales_incremental_cdc

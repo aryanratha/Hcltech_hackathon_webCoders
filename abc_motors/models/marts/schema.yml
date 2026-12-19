@@ -1,0 +1,112 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Conformed Date dimension with -1 unknown member."
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+      - name: full_date
+        tests: [not_null]
+
+  - name: dim_vehicle
+    description: "Conformed Vehicle dimension (VIN business key) with -1 unknown member."
+    columns:
+      - name: vehicle_key
+        tests: [unique, not_null]
+      - name: vin
+        tests: [unique, not_null]
+
+  - name: dim_plant
+    description: "Conformed Plant dimension with -1 unknown member."
+    columns:
+      - name: plant_key
+        tests: [unique, not_null]
+      - name: plant_code
+        tests: [unique, not_null]
+
+  - name: dim_dealer
+    description: "Conformed Dealer dimension with -1 unknown member."
+    columns:
+      - name: dealer_key
+        tests: [unique, not_null]
+      - name: dealer_code
+        tests: [unique, not_null]
+
+  - name: dim_defect
+    description: "Conformed Defect dimension with dedicated NONE ('No Defect') and -1 unknown members."
+    columns:
+      - name: defect_key
+        tests: [unique, not_null]
+      - name: defect_code
+        tests: [unique, not_null]
+
+  - name: fact_production
+    description: "Production fact table at (production_order_id, vin) grain."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [production_order_id, vin]
+    columns:
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: vehicle_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_vehicle')
+              field: vehicle_key
+      - name: plant_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_plant')
+              field: plant_key
+      - name: defect_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_defect')
+              field: defect_key
+      - name: production_order_id
+        tests: [not_null]
+      - name: vin
+        tests: [not_null]
+      - name: first_pass_flag
+        tests:
+          - accepted_values:
+              values: [0, 1]
+
+  - name: fact_sales
+    description: "Sales fact table at (invoice_id, invoice_line_no) grain."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [invoice_id, invoice_line_no]
+    columns:
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: vehicle_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_vehicle')
+              field: vehicle_key
+      - name: dealer_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_dealer')
+              field: dealer_key
+      - name: invoice_id
+        tests: [not_null]
+      - name: invoice_line_no
+        tests: [not_null]
+      - name: vin
+        tests: [not_null]

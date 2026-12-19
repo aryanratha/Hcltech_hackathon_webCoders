@@ -1,0 +1,5 @@
+source_currency,target_currency,fx_rate,effective_date,policy_note
+INR,INR,1.0,2026-01-01,Base reporting currency
+USD,INR,84.0,2026-01-01,Fixed reference rate for demo reporting
+EUR,INR,91.0,2026-01-01,Fixed reference rate for demo reporting
+GBP,INR,106.0,2026-01-01,Fixed reference rate for demo reporting

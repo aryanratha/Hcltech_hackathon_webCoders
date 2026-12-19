@@ -1,0 +1,8 @@
+defect_code,defect_category,severity,defect_description
+NONE,No Defect,None,Vehicle passed quality inspection with zero defects
+PAINT,Exterior Finish,Medium,Paint surface blemish orange peel or color mismatch
+BODY,Body & Fitment,Medium,Panel gap alignment dent or sealing defect
+ELEC,Electrical,High,Wiring harness sensor infotainment or battery fault
+POWERTRAIN,Powertrain,Critical,Engine transmission or EV drive unit calibration issue
+INTERIOR,Interior Trim,Low,Seat upholstery trim rattle or dashboard finish issue
+UNKNOWN,Unknown,Unknown,Late-arriving or unmapped defect code

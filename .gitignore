@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Environment & Secrets
+.env
+airflow/.env
+*.pem
+*.p8
+
+# dbt artifacts
+abc_motors/target/
+abc_motors/dbt_packages/
+abc_motors/logs/
+abc_motors/profiles.yml
+
+# Airflow runtime
+airflow/logs/
+airflow/plugins/
+airflow/config/
+
+# Local SQLite runner output
+local_warehouse/
+*.db
+*.db-journal
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

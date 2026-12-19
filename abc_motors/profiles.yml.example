@@ -1,0 +1,15 @@
+# Copy to ~/.dbt/profiles.yml (or abc_motors/profiles.yml) and fill in values
+abc_motors:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'ACCOUNTADMIN') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'ABC_MOTORS_DB') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'ABC_MOTORS_WH') }}"
+      schema: MARTS
+      threads: 4
+      client_session_keep_alive: false
